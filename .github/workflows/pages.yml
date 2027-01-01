@@ -1,0 +1,35 @@
+---
+name: Deploy static content to Pages
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: null
+permissions:
+  contents: read
+  pages: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout pages repo
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 1
+    - name: Upload artifact
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: pages
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

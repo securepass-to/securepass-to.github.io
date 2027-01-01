@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>securepass.to</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>securepass.to</h1>
+	<p>Just put to your <code>~/.ssh/config</code> following setting, and keep the app in background.</p>
+	<div class="plaintext">
+		<div class="label">.ssh/config</div>
+		<div class="content"><x-keyword>Host *</x-keyword><br/>&Tab;<x-keyword>IdentityAgent</x-keyword> <x-path>%d/Library/Containers/to.securepass/Data/.webauthn-ssh/agent.sock</x-path><br/>&Tab;<x-comment># TODO: launchd socket activation</x-comment></div>
+	</div>
+	<p>Use <code>ssh-copy-id</code> to upload public key to you server. It will give you individual passkey for each of your servers, no more key sharing!</p>
+</body>
+
+</html>
