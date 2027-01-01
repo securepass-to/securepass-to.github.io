@@ -37,5 +37,5 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
       - name: Print variable
-        runs: echo "${{ steps.deployment.outputs.page_url }}"
+        run: echo "${{ steps.deployment.outputs.page_url }}"
 
