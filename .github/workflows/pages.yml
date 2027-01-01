@@ -18,6 +18,9 @@ jobs:
       uses: actions/checkout@v7
       with:
         fetch-depth: 1
+    - name: Print files
+      working-directory: pages
+      run: find .
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v5
       with:
@@ -36,6 +39,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-      - name: Print variable
-        run: echo "${{ steps.deployment.outputs.page_url }}"
 
